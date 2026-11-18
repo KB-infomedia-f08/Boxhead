@@ -16,4 +16,13 @@ public partial class Bullet : Area2D
 		mPosition += velocity*(float)delta;
 		Position = mPosition;
 	}
+
+	public void OnBodyEntered(Node2D body)
+	{
+		if(body is Zombie zombie)
+		{
+			zombie.TakeDamage(1);
+		}
+		CallDeferred("queue_free");
+	}
 }

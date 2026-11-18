@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d326pc88grw0k"]
+
+[ext_resource type="Script" uid="uid://0yyfxbk5mbb8" path="res://Zombie.cs" id="1_roy8y"]
+[ext_resource type="Texture2D" uid="uid://dcuhuuqtioqnc" path="res://icon.svg" id="1_uiaus"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ka2fx"]
+size = Vector2(126, 123)
+
+[node name="Zombie" type="CharacterBody2D" unique_id=1868315628]
+script = ExtResource("1_roy8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=72352019]
+modulate = Color(0.13104385, 0.5627154, 0, 1)
+texture = ExtResource("1_uiaus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1893090237]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_ka2fx")

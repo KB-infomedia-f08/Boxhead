@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://cxgu3hwii2woa"]
 
 [ext_resource type="PackedScene" uid="uid://huk1nxhtgj8c" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://d326pc88grw0k" path="res://zombie.tscn" id="2_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=866070051]
 
 [node name="Player" parent="." unique_id=770087080 instance=ExtResource("1_80nbo")]
 position = Vector2(490, 294)
+
+[node name="Zombie" parent="." unique_id=1868315628 node_paths=PackedStringArray("player") instance=ExtResource("2_e2o6t")]
+position = Vector2(149, 509)
+player = NodePath("../Player")
