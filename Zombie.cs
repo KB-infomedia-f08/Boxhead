@@ -7,18 +7,36 @@ public partial class Zombie : CharacterBody2D
 	float speed = 150f;
 	[Export]
 	Player player;
+	bool playerIsInSight = false;
+	RayCast2D sightLine;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		sightLine = GetNode<RayCast2D>("SightLine");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		var direction = (player.GlobalPosition - GlobalPosition).Normalized();
-		Velocity = direction*speed;
-		MoveAndSlide();
+		sightLine.TargetPosition = player.GlobalPosition - GlobalPosition;
+		if(sightLine.IsColliding() && sightLine.GetCollider() is Player)
+		{
+			playerIsInSight = true;
+		} else
+		{
+			playerIsInSight = false;
+		}
 	}
+
+    public override void _PhysicsProcess(double delta)
+    {
+       		if(playerIsInSight){
+			var direction = (player.GlobalPosition - GlobalPosition).Normalized();
+			Velocity = direction*speed;
+			MoveAndSlide();
+		}
+    }
+
 
 	public void TakeDamage(int damage)
 	{
@@ -26,6 +44,23 @@ public partial class Zombie : CharacterBody2D
 		if(hp <= 0)
 		{
 			CallDeferred("queue_free");
+		}
+	}
+
+	public void OnSightEnterd(Node2D body)
+	{
+		if(body is Player)
+		{
+			sightLine.Enabled = true;
+		}
+
+	}
+
+	public void OnSightExited(Node2D body)
+	{
+		if(body is Player)
+		{
+			sightLine.Enabled = false;	
 		}
 	}
 }

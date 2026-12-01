@@ -2,12 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://huk1nxhtgj8c" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://d326pc88grw0k" path="res://zombie.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dii85mg63ikw7" path="res://wall.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=866070051]
 
 [node name="Player" parent="." unique_id=770087080 instance=ExtResource("1_80nbo")]
-position = Vector2(490, 294)
+position = Vector2(838, 318)
 
 [node name="Zombie" parent="." unique_id=1868315628 node_paths=PackedStringArray("player") instance=ExtResource("2_e2o6t")]
-position = Vector2(149, 509)
+position = Vector2(248, 323)
 player = NodePath("../Player")
+
+[node name="Wall" parent="." unique_id=1575115196 instance=ExtResource("3_feb5d")]
+position = Vector2(551, 325)

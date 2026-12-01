@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka2fx"]
 size = Vector2(126, 123)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ka2fx"]
+radius = 391.00128
+
 [node name="Zombie" type="CharacterBody2D" unique_id=1868315628]
 script = ExtResource("1_roy8y")
 
@@ -16,3 +19,15 @@ texture = ExtResource("1_uiaus")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1893090237]
 position = Vector2(1, -0.5)
 shape = SubResource("RectangleShape2D_ka2fx")
+
+[node name="SightArea" type="Area2D" parent="." unique_id=923295384]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SightArea" unique_id=1571399808]
+shape = SubResource("CircleShape2D_ka2fx")
+debug_color = Color(0.6039216, 0.53333336, 0.25882354, 0.078431375)
+
+[node name="SightLine" type="RayCast2D" parent="." unique_id=309311258]
+enabled = false
+
+[connection signal="body_entered" from="SightArea" to="." method="OnSightEnterd"]
+[connection signal="body_exited" from="SightArea" to="." method="OnSightExited"]
