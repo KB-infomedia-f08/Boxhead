@@ -9,9 +9,11 @@ public partial class Zombie : CharacterBody2D
 	Player player;
 	bool playerIsInSight = false;
 	RayCast2D sightLine;
+	Vector2 lastKnownPostion;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		lastKnownPostion = Vector2.Zero;
 		sightLine = GetNode<RayCast2D>("SightLine");
 	}
 
@@ -22,6 +24,7 @@ public partial class Zombie : CharacterBody2D
 		if(sightLine.IsColliding() && sightLine.GetCollider() is Player)
 		{
 			playerIsInSight = true;
+			lastKnownPostion = player.GlobalPosition;
 		} else
 		{
 			playerIsInSight = false;
@@ -30,8 +33,13 @@ public partial class Zombie : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-       		if(playerIsInSight){
+		if(playerIsInSight){
 			var direction = (player.GlobalPosition - GlobalPosition).Normalized();
+			Velocity = direction*speed;
+			MoveAndSlide();
+		} else if(lastKnownPostion != Vector2.Zero)
+		{
+			var direction = (lastKnownPostion - GlobalPosition).Normalized();
 			Velocity = direction*speed;
 			MoveAndSlide();
 		}
